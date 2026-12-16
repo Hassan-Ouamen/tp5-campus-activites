@@ -1,56 +1,45 @@
-# Welcome to your Expo app 👋
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# TP5 Autonome - CampusActivites
 
-## Get started
+## 1. Presentation
+CampusActivites est une application mobile developpee avec React Native, Expo et Expo Router.
 
-1. Install dependencies
+Elle permet aux etudiants de consulter les activites de la faculte, filtrer les activites et afficher leurs details.
 
-   ```bash
-   npm install
-   ```
+Les donnees sont stockees localement dans un tableau TypeScript.
 
-2. Start the app
+## 2. Architecture
 
-   ```bash
-   npx expo start
-   ```
+- src/app/_layout.tsx : Stack principal.
+- src/app/(tabs)/_layout.tsx : Navigation par onglets.
+- src/app/(tabs)/index.tsx : Page Accueil et statistiques.
+- src/app/(tabs)/activites.tsx : Liste et filtres.
+- src/app/(tabs)/infos.tsx : Informations sur l'application.
+- src/app/activites/[id].tsx : Detail dynamique d'une activite.
+- src/components/CarteActivite.tsx : Composant reutilisable.
+- src/data/activites.ts : Donnees locales.
 
-In the output, you'll find options to open the app in a
+## 3. Navigation
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Tabs : permettent de naviguer entre Accueil, Activites et Infos.
+- Stack : gere la navigation entre les ecrans.
+- [id] : represente une route dynamique basee sur l'identifiant de l'activite.
+- Search Params : permettent de filtrer la liste avec categorie et disponibles.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 4. Tests fonctionnels
 
-## Get a fresh project
+| Test | Resultat attendu | Statut |
+|---|---|---|
+| Liste sans filtre | 6 activites | PASS |
+| categorie=atelier | 3 activites | PASS |
+| disponibles=1 | 5 activites | PASS |
+| Deux filtres combines | 2 activites | PASS |
+| Detail a1 | Atelier Expo | PASS |
+| Detail a2 | Initiation Git - Complet | PASS |
+| ID inconnu | Activite introuvable | PASS |
+| Retour apres navigation | Retour a la liste | PASS |
+| Acces direct au detail | Retour vers la liste | PASS |
 
-When you're ready, run:
+## 5. Conclusion
 
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Ce TP m'a permis de pratiquer les composants reutilisables, les props TypeScript, les tableaux, FlatList, Tabs, Stack, les routes dynamiques et les parametres de recherche avec Expo Router.
